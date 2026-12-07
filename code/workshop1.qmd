@@ -1,0 +1,96 @@
+---
+title: "Workshop 1 - Introduction to R"
+author: "Amal Shahanas"
+format:
+  html:
+    embed-resources: true
+---
+
+## Background
+
+This workshop introduces the basic concepts of R and RStudio for scientific data analysis. The Palmer Penguins dataset was used to develop practical skills in data handling, filtering, summarising and visualisation.
+
+The dataset contains information about three penguin species: Adelie, Chinstrap and Gentoo. It includes biological measurements such as body mass, bill length, bill depth and flipper length.
+
+The aim of this workshop was to develop basic R programming skills and understand how biological data can be processed and presented using tables and graphs.
+
+## Learning Objectives
+
+- Import and explore datasets in R.
+- Filter and organise biological data.
+- Calculate summary statistics.
+- Create graphs for data visualisation.
+- Save data and graphical outputs.
+
+## Data Analysis
+
+The penguin dataset was explored using R to understand
+the differences in biological characteristics among
+the three penguin species.
+
+Summary statistics were calculated to compare body
+mass among species.
+
+## Results
+
+### Summary of Penguin Body Mass
+
+```{r}
+#| echo: false
+
+summary_table <- read.csv("../outputs/penguin_species_mass_summary.csv")
+
+knitr::kable(summary_table)
+```
+
+### Penguin Body Mass
+
+```{r}
+#| echo: false
+
+knitr::include_graphics("../outputs/penguin_body_mass.png")
+```
+
+Figure 1. Visualisation of penguin body mass.
+
+### Penguin Species
+
+```{r}
+#| echo: false
+
+knitr::include_graphics("../outputs/penguin_species.png")
+```
+
+Figure 2. Visualisation of penguin species.
+
+## Discussion
+
+The results show that Gentoo penguins generally had a higher body mass than Adelie and Chinstrap penguins. Male penguins also had a higher average body mass than females across all three species.
+
+The bar chart shows that Adelie penguins had the largest sample size, with 152 individuals, followed by Gentoo penguins with 124 individuals and Chinstrap penguins with 68 individuals. These numbers represent the sampled individuals rather than the total population of each species.
+
+The boxplot helped visualise differences in body mass and variation among penguin species and sampling islands.
+
+## Conclusion
+
+This workshop demonstrated how R can be used to explore, organise, analyse and visualise biological datasets. Summary statistics and graphical representations helped identify differences among penguin species. These skills are useful in marine science for analysing ecological data and communicating scientific findings.
+
+## Learning Reflection
+
+Before completing this workshop, I had limited
+experience with R programming. Initially, I found
+it challenging to understand the different commands,
+manage files and organise datasets in RStudio.
+
+Through this workshop, I learned how to explore
+datasets, filter observations, calculate summary
+statistics and create graphs. I also developed an
+understanding of how to save scripts and outputs
+and prepare reports using Quarto.
+
+As a marine biology student, these skills will
+help me analyse ecological and biological data
+in future projects. I would like to improve my
+confidence in R programming and become more
+independent in data analysis.
+
