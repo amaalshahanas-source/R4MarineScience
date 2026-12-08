@@ -1,0 +1,251 @@
+---
+title: "Workshop 2: Advanced Data Wrangling"
+author: "Amal Shahanas"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    number-sections: true
+execute:
+  warning: false
+  message: false
+  echo: true
+---
+
+## Introduction
+
+This workshop focused on advanced data wrangling
+and the importance of preparing reliable datasets
+for marine ecological analysis. The main objective
+was to clean, organise and combine fish catch and
+environmental datasets from the Ross River estuary.
+
+The analysis explored fish abundance across
+different sampling locations and examined how
+fish counts varied along the salinity gradient.
+
+## Data Sources
+
+Four datasets were used in this workshop:
+
+- Estuary fish catch log
+- Estuary site metadata
+- Environmental sonde measurements
+- Species dictionary
+
+The datasets contained information on fish counts,
+sampling dates, species names, geographical
+locations, temperature, salinity and turbidity.
+
+## Data Cleaning and Processing
+
+The fish catch records were initially stored in
+four separate Excel worksheets. These worksheets
+were imported and combined into a single dataset
+containing 427 records.
+
+Site and species names were standardised to
+ensure consistency between datasets. Scientific
+names were obtained by joining the catch records
+with the species dictionary.
+
+During environmental data cleaning, invalid
+negative measurements were identified. These
+included legacy sensor error values of -999.
+Invalid measurements were treated as missing
+values before calculating daily averages.
+
+The environmental measurements were summarised
+by sampling site and date, producing 120 daily
+environmental records.
+
+## Zero-Catch Framework
+
+The original catch dataset only recorded species
+when fish were caught. Therefore, missing
+species observations on sampled days were
+represented as zero catches.
+
+The completed dataset included four species,
+four sampling sites and 30 sampling dates.
+
+A total of 53 additional records were introduced,
+resulting in 480 observations.
+
+## Cleaned Master Dataset
+
+```{r}
+library(tidyverse)
+
+master <- read_csv(
+  "../outputs/workshop2_cleaned_data.csv",
+  show_col_types = FALSE
+)
+
+master <- master %>%
+  select(-species) %>%
+  rename(species = scientific_name) %>%
+  mutate(
+    zone = factor(
+      zone,
+      levels = c("Upstream", "Middle",
+                 "Downstream", "Marine")
+    )
+  )
+
+knitr::kable(head(master, 10), digits = 2)
+```
+
+The completed master dataset combines fish
+catch records with scientific names, spatial
+information and daily environmental conditions.
+
+## Data Quality Assessment
+
+```{r}
+nrow(master)
+
+sum(master$count == 0)
+
+colSums(is.na(master))
+```
+
+Data validation was carried out to confirm
+that all sampling combinations were represented
+and that the completed dataset contained no
+missing values.
+
+## Statistical Summary
+
+Mean, standard deviation and standard error
+were calculated for fish counts and salinity
+for each species within each estuary zone.
+
+```{r}
+summary_table <- master %>%
+  group_by(species, zone) %>%
+  summarise(
+    Mean_count = mean(count),
+    SD_count = sd(count),
+    SE_count = sd(count) / sqrt(n()),
+    Mean_salinity = mean(mean_salinity),
+    SD_salinity = sd(mean_salinity),
+    SE_salinity = sd(mean_salinity) / sqrt(n()),
+    .groups = "drop"
+  )
+
+knitr::kable(summary_table, digits = 2)
+```
+
+## Results
+
+### Total Fish Catch by Sampling Site
+
+![Total fish catch by sampling site](../outputs/workshop2_site_plot.png)
+
+The highest total fish catch was recorded at
+Upper Ross, with 347 fish, followed by Ross
+Mouth with 332 fish. Mid Ross recorded 251
+fish, while Lower Ross recorded the lowest
+total catch of 231 fish.
+
+### Total Fish Catch by Species
+
+![Total fish catch by species](../outputs/workshop2_species_plot.png)
+
+Flathead had the highest total catch among
+the four fish groups, followed by barramundi
+and bream. Mangrove jack had the lowest
+total catch.
+
+### Fish Abundance Along the Salinity Gradient
+
+```{r}
+#| fig-width: 10
+#| fig-height: 7
+
+ggplot(master,
+       aes(x = mean_salinity,
+           y = count,
+           colour = zone)) +
+  geom_point(alpha = 0.6) +
+  facet_wrap(~ species, ncol = 2) +
+  labs(
+    title = "Fish Abundance Along the Salinity Gradient",
+    x = "Mean Daily Salinity",
+    y = "Fish Count",
+    colour = "Estuary Zone"
+  ) +
+  theme_minimal() +
+  theme(
+    strip.text = element_text(face = "italic"),
+    legend.position = "bottom"
+  )
+```
+
+## Discussion
+
+The results showed differences in fish abundance
+across the four estuary zones. Barramundi had
+higher average catches in the upstream zone,
+whereas flathead had higher average catches
+in the marine zone.
+
+These patterns suggest that different fish
+groups may respond differently to environmental
+conditions along the estuary.
+
+However, salinity alone cannot explain all
+differences in fish abundance. Other factors,
+including habitat availability, temperature,
+food availability and sampling conditions,
+may also influence fish distribution.
+
+The inclusion of zero-catch observations was
+important because excluding these records could
+overestimate average fish abundance.
+
+## Conclusion
+
+This workshop demonstrated how advanced data
+wrangling techniques can transform inconsistent
+environmental and biological datasets into a
+structured master dataset suitable for ecological
+analysis.
+
+Data cleaning, standardisation, joins and
+statistical summaries helped identify patterns
+in fish abundance across the estuary.
+
+The workshop also highlighted the importance
+of checking data quality before interpreting
+ecological results.
+
+## Learning Reflection
+
+Initially, I found it challenging to work with
+multiple datasets and understand how they could
+be combined correctly in R.
+
+Through this workshop, I developed a better
+understanding of data cleaning, joining tables,
+handling invalid measurements and creating
+zero-catch observations.
+
+I also learned how to calculate summary
+statistics and create multi-panel graphs using
+ggplot2.
+
+As a marine biology student, these skills will
+help me manage environmental and ecological
+datasets in future research and professional
+projects.
+
+## AI Assistance
+
+ChatGPT was used to assist with R programming,
+troubleshooting errors, explaining data
+wrangling functions and preparing the report.
+The code was executed in RStudio and the
+outputs were checked during each stage of
+the workflow.
