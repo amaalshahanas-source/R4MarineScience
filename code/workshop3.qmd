@@ -1,0 +1,95 @@
+---
+title: "Workshop 3 - Plot Deconstruction"
+author: "Amal Shahanas"
+format:
+  html:
+    embed-resources: true
+---
+
+## Introduction
+
+Hard coral cover is an important indicator of coral reef
+condition. This exercise examines long-term changes in
+hard coral cover across the Northern, Central and Southern
+Great Barrier Reef using data from the Australian Institute
+of Marine Science (AIMS).
+
+## Original published graph
+
+![Original coral cover trends published by AIMS (2025).](../data/workshop3/original_coral_plot.png)
+
+## Critique of the original graph
+
+The original graph clearly presents long-term coral cover
+trends and includes 95% credible intervals. However,
+the three regions are displayed in separate panels using
+the same colour, making direct regional comparisons less
+convenient.
+
+The redesigned graph combines the three regions into a
+single plot using different colours to make comparisons
+easier.
+
+## Data source and processing
+
+The data were obtained from the AIMS Long-Term Monitoring
+Program manta tow dataset. The data were imported into R
+and processed using tidyverse.
+
+Reef sectors were classified into Northern, Central and
+Southern regions. Coral cover proportions were converted
+into percentages, and annual regional averages were
+calculated. Fifteen records from an unclassified sector
+were excluded.
+
+## Improved graph
+
+![Annual regional averages of hard coral cover calculated from AIMS reef-level data.](../outputs/workshop3_coral_plot.png)
+
+## Interpretation
+
+The improved graph shows considerable variation in hard
+coral cover over time. All three regions experienced
+periods of decline and recovery. The Southern region
+generally experienced larger fluctuations, while the
+Central region often had lower coral cover.
+
+A decline in coral cover is visible towards the end of
+the monitoring period across all three regions.
+
+## Limitations
+
+The redesigned graph uses descriptive averages of
+reef-level estimates rather than the original AIMS
+regional statistical model. Therefore, the values may
+differ from the published graph. The redesigned graph
+also does not display credible intervals.
+
+## References
+
+Australian Institute of Marine Science (2025).
+Annual Report of Coral Reef Condition for the
+Great Barrier Reef 2024-2025.
+
+Australian Institute of Marine Science (AIMS). (2015).
+AIMS Long-term Monitoring Program: Crown-of-thorns
+starfish and benthos Manta Tow Data (Great Barrier Reef).
+https://doi.org/10.25845/5c09b0abf315a
+
+## AI assistance declaration
+
+ChatGPT was used to assist with R programming,
+data visualisation, troubleshooting and report drafting.
+
+## Appendix: R code
+
+The following R script was used to import, clean,
+summarise and visualise the coral cover dataset.
+
+```{r}
+#| echo: false
+#| results: asis
+cat("```r\n")
+cat(readLines("workshop3.R", warn = FALSE), sep = "\n")
+cat("\n```\n")
+```
