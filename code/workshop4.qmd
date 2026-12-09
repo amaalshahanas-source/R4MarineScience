@@ -1,0 +1,177 @@
+---
+title: "Workshop 4: Spatial Data in R"
+author: "Amal Shahanas"
+format:
+  html:
+    embed-resources: true
+---
+
+## Introduction
+
+Spatial data analysis is an important tool in marine
+science because it helps us understand the geographical
+distribution of marine organisms and their relationship
+with environmental conditions.
+
+This workshop focused on the spatial distribution of
+copepods in Australian and surrounding ocean waters.
+Different R packages were used to create maps, process
+spatial data and explore the relationship between sea
+surface temperature and copepod species richness.
+
+## Objectives
+
+- Import and process spatial data in R.
+- Visualise copepod sampling locations.
+- Create interactive and thematic maps.
+- Explore sea surface temperature patterns.
+- Investigate the relationship between temperature
+
+## Methodology
+
+### Data Collection and Preparation
+
+The copepod dataset provided in the workshop contained
+5,313 observations and 11 variables, including latitude,
+longitude, sampling time, geographical region and
+species richness.
+
+The dataset was imported into RStudio using the
+read_csv() function. Sampling locations were converted
+into spatial points using the sf package and the
+WGS 84 coordinate reference system (EPSG:4326).
+
+### Spatial Mapping
+
+The geographical distribution of copepod sampling
+locations was visualised using leaflet and tmap.
+Shapefiles representing Australia and the continental
+shelf were imported to provide geographical context.
+
+The ggplot2 package was also used to improve the
+final species richness map.
+
+### Environmental Data
+
+Mean sea surface temperature data were imported as
+a raster using the terra package. Temperature values
+were extracted at each copepod sampling location
+and combined with the biological dataset.
+
+### Statistical Analysis
+
+Pearson correlation and simple linear regression
+were used as additional analyses to investigate
+the relationship between sea surface temperature
+and copepod species richness.
+
+Three observations with missing values were excluded
+from the statistical analysis.
+
+  and copepod species richness.
+  
+  ## Results
+
+### Spatial Distribution of Copepods
+
+The sampling locations were distributed around
+Australia and extended into the Southern Ocean
+and waters near New Zealand. Sampling points
+were concentrated along vessel routes, indicating
+uneven geographical sampling coverage.
+
+![Spatial distribution of copepod species richness](../outputs/workshop4_final_map.png)
+
+### Sea Surface Temperature
+
+The temperature map showed warmer waters around
+northern Australia and progressively colder waters
+towards the Southern Ocean.
+
+![Copepod sampling locations and sea surface temperature](../outputs/workshop4_sst_map.png)
+
+### Relationship Between Temperature and Species Richness
+
+The scatter plot showed a positive relationship
+between sea surface temperature and copepod
+species richness.
+
+![Relationship between temperature and copepod species richness](../outputs/workshop4_richness_temperature.png)
+
+The Pearson correlation coefficient was 0.249,
+indicating a weak positive relationship.
+
+The linear regression produced an R-squared
+value of 0.0621, indicating that sea surface
+temperature explained approximately 6.21% of
+the variation in copepod species richness.
+
+The regression was statistically significant
+(p-value less than 0.001), although its
+explanatory power was low.
+
+## Discussion
+
+The results showed a weak positive relationship
+between sea surface temperature and copepod species
+richness. This provides some support for the hypothesis
+that warmer waters may contain a greater number of
+copepod species than colder waters.
+
+However, temperature explained only a small proportion
+of the variation in species richness. Other environmental
+factors, such as nutrient availability, ocean currents,
+salinity and food availability, may also influence
+copepod distribution.
+
+Spatial mapping was useful for understanding the
+geographical distribution of copepods and identifying
+patterns that may not be easily recognised from
+numerical data alone.
+
+## Limitations
+
+The sampling locations were unevenly distributed
+because samples were collected along vessel routes.
+This may have influenced the observed spatial patterns.
+
+The analysis used mean sea surface temperature rather
+than temperature measured at the exact time of sampling.
+
+The statistical analysis did not account for spatial
+dependence or other environmental variables. Therefore,
+the observed relationship does not establish that
+temperature directly causes changes in species richness.
+
+## Learning Reflection
+
+Through this workshop, I developed practical skills
+in handling and visualising spatial data in R.
+
+Initially, working with spatial datasets, coordinate
+reference systems and different mapping packages
+was challenging. However, through practice and
+troubleshooting, I gained a better understanding
+of how spatial data can be processed and presented.
+
+I also learned how to combine biological observations
+with environmental data and interpret statistical
+relationships.
+
+These skills will be useful in future marine biology
+studies, particularly in understanding species
+distribution, biodiversity and environmental changes.
+
+## Conclusion
+
+This workshop demonstrated the application of R
+in spatial mapping and marine ecological analysis.
+
+The results indicated a weak positive relationship
+between sea surface temperature and copepod species
+richness. However, other environmental factors may
+also influence species richness.
+
+Overall, the workshop improved my understanding
+of spatial data handling, mapping, statistical
+analysis and scientific communication.
